@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Kependudukan Jawa Barat 2025</title>
+<meta name="description" content="Dashboard interaktif 27 kabupaten/kota Jawa Barat: peta, grafik batang, diagram donat, sebaran, radar, perbandingan wilayah, dan tabel data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗺️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased">
+<a href="#peta" class="absolute -left-[999px] top-2 z-10 rounded bg-slate-900 px-3 py-2 text-white focus:left-2">Lompat ke peta</a>
+<header class="border-b border-slate-200">
+ <div class="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Penduduk dan wilayah Jawa Barat</h1>
+  <p class="mt-2 max-w-2xl text-slate-600">Delapan ukuran untuk 18 kabupaten dan 9 kota, ditampilkan sebagai peta, batang, donat, sebaran, radar, dan tabel. Pilih wilayah mana saja untuk dibandingkan.</p>
+  <nav aria-label="Bagian halaman" class="-mx-2 mt-4 flex flex-wrap">
+   <a class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100" href="#peta">Peta</a>
+   <a class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100" href="#komposisi">Komposisi</a>
+   <a class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100" href="#sebaran">Sebaran</a>
+   <a class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100" href="#bandingkan">Perbandingan</a>
+   <a class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100" href="#tabel">Tabel</a>
+  </nav>
+ </div>
+</header>
+<main class="mx-auto max-w-6xl space-y-12 px-4 py-6 sm:px-6">
+ <section aria-label="Ringkasan provinsi" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="rounded-lg border border-slate-200 p-4"><b id="k1" class="block text-2xl font-bold">-</b><span class="text-sm text-slate-600">Penduduk 2025 (jiwa)</span></div>
+  <div class="rounded-lg border border-slate-200 p-4"><b id="k2" class="block text-2xl font-bold">-</b><span class="text-sm text-slate-600">Luas gabungan 27 wilayah (km²)</span></div>
+  <div class="rounded-lg border border-slate-200 p-4"><b id="k3" class="block text-2xl font-bold">-</b><span class="text-sm text-slate-600">Kepadatan rata-rata (jiwa/km²)</span></div>
+  <div class="rounded-lg border border-slate-200 p-4"><b id="k4" class="block text-2xl font-bold">-</b><span class="text-sm text-slate-600">Pertumbuhan penduduk 2024 ke 2025</span></div>
+ </section>
+
+ <section id="peta" aria-labelledby="h-peta">
+  <h2 id="h-peta" class="text-2xl font-bold">Peta dan peringkat</h2>
+  <div id="chips" role="group" aria-label="Ukuran yang ditampilkan" class="my-4 flex flex-wrap gap-2"></div>
+  <div class="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
+   <div class="rounded-lg border border-slate-200 p-4">
+    <div id="status" role="status" class="px-3 py-10 text-center text-slate-600">Memuat peta...</div>
+    <svg id="map" role="group" aria-label="Peta 27 kabupaten dan kota Jawa Barat" class="block h-auto w-full" hidden></svg>
+    <div id="legend" class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-slate-700"></div>
+   </div>
+   <div class="grid gap-6">
+    <div aria-live="polite" class="rounded-lg border border-slate-200 p-4">
+     <h3 id="dn" class="text-xl font-bold">Pilih wilayah</h3>
+     <p id="dj" class="text-sm text-slate-600">Klik peta, daftar, atau titik pada grafik.</p>
+     <dl id="dd" class="mt-3 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-sm"></dl>
+     <button id="dBtn" class="mt-3 hidden min-h-11 w-full rounded-md border border-slate-900 px-4 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-slate-100 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50"></button>
+    </div>
+    <div class="rounded-lg border border-slate-200 p-4">
+     <h3 id="rt" class="text-lg font-bold">Peringkat</h3>
+     <ol id="rl" class="mt-2 max-h-[440px] overflow-auto"></ol>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="komposisi" aria-labelledby="h-kom">
+  <h2 id="h-kom" class="text-2xl font-bold">Kabupaten dibanding kota</h2>
+  <p id="ins" class="mt-1 max-w-3xl text-slate-600"></p>
+  <div class="mt-3 flex gap-4 text-sm text-slate-700"><span class="inline-flex items-center"><i class="mr-1.5 inline-block h-3.5 w-3.5 rounded-sm bg-teal-700"></i>18 kabupaten</span><span class="inline-flex items-center"><i class="mr-1.5 inline-block h-3.5 w-3.5 rounded-sm bg-orange-600"></i>9 kota</span></div>
+  <div id="donuts" class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
+ </section>
+
+ <section id="sebaran" aria-labelledby="h-seb">
+  <h2 id="h-seb" class="text-2xl font-bold">Sebaran antar wilayah</h2>
+  <p class="mt-1 max-w-3xl text-slate-600">Setiap titik adalah satu wilayah. Pilih dua ukuran untuk melihat hubungannya. Sumbu logaritmik dipakai untuk ukuran yang rentangnya sangat lebar.</p>
+  <div class="mt-4 flex flex-wrap gap-4">
+   <label class="text-sm font-semibold">Sumbu mendatar<br><select id="sx" class="mt-1 min-h-11 rounded-md border border-slate-400 bg-white px-3 font-normal"></select></label>
+   <label class="text-sm font-semibold">Sumbu tegak<br><select id="sy" class="mt-1 min-h-11 rounded-md border border-slate-400 bg-white px-3 font-normal"></select></label>
+  </div>
+  <div class="mt-4 rounded-lg border border-slate-200 p-4"><svg id="sc" role="group" aria-label="Grafik sebaran 27 wilayah" class="block h-auto w-full"></svg></div>
+ </section>
+
+ <section id="bandingkan" aria-labelledby="h-cmp">
+  <h2 id="h-cmp" class="text-2xl font-bold">Bandingkan wilayah</h2>
+  <p class="mt-1 max-w-3xl text-slate-600">Pilih sampai empat wilayah. Pada radar, 0 berarti terendah dari 27 wilayah dan 100 tertinggi.</p>
+  <div class="mt-4 flex flex-wrap items-end gap-3">
+   <div id="cmpChips" class="flex flex-wrap gap-2"></div>
+   <label class="text-sm font-semibold">Tambah wilayah<br><select id="cmpAdd" class="mt-1 min-h-11 rounded-md border border-slate-400 bg-white px-3 font-normal disabled:cursor-not-allowed disabled:opacity-50"></select></label>
+  </div>
+  <div id="cmpEmpty" class="mt-4 hidden rounded-lg border border-dashed border-slate-300 p-8 text-center text-slate-600">Belum ada wilayah dipilih. Tambahkan minimal dua untuk membandingkan.</div>
+  <div id="cmpBody" class="mt-4 grid items-start gap-6 lg:grid-cols-[2fr_3fr]">
+   <div class="rounded-lg border border-slate-200 p-4"><svg id="radar" role="img" aria-label="Diagram radar perbandingan wilayah" class="block h-auto w-full"></svg></div>
+   <div id="cmpBars" class="grid gap-4 sm:grid-cols-2"></div>
+  </div>
+ </section>
+
+ <section id="tabel" aria-labelledby="h-tab">
+  <h2 id="h-tab" class="text-2xl font-bold">Tabel data</h2>
+  <div class="mt-4 flex flex-wrap items-end gap-3">
+   <label class="text-sm font-semibold">Cari wilayah<br><input id="q" type="search" class="mt-1 min-h-11 rounded-md border border-slate-400 px-3 font-normal" placeholder="Contoh: Bogor"></label>
+   <label class="text-sm font-semibold">Jenis<br><select id="jn" class="mt-1 min-h-11 rounded-md border border-slate-400 bg-white px-3 font-normal"><option value="">Semua</option><option>Kabupaten</option><option>Kota</option></select></label>
+   <button id="csv" class="min-h-11 rounded-md border border-slate-900 px-4 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-slate-100 active:translate-y-px">Unduh CSV</button>
+  </div>
+  <div class="mt-4 overflow-x-auto rounded-lg border border-slate-200">
+   <table class="w-full min-w-[820px] text-sm"><thead id="th" class="bg-slate-50"></thead><tbody id="tb"></tbody></table>
+  </div>
+  <p id="tbEmpty" class="mt-3 hidden text-slate-600">Tidak ada wilayah yang cocok dengan pencarian.</p>
+ </section>
+</main>
+<footer class="border-t border-slate-200">
+ <p class="mx-auto max-w-6xl px-4 py-5 text-sm text-slate-600 sm:px-6">Batas wilayah: <a class="text-teal-700 underline underline-offset-2 hover:text-teal-900" href="https://github.com/Alf-Anas/batas-administrasi-indonesia">Alf-Anas/batas-administrasi-indonesia</a>. Penduduk 2025 dan 2024: BPS. Luas wilayah, kecamatan, kelurahan dan desa: BPS. UMK 2026: SK Gubernur Jawa Barat 561.7/Kep.862-Kesra/2025. Kepadatan, pertumbuhan, dan penduduk per kecamatan dihitung dari data tersebut.</p>
+</footer>
+<script src="data.js" defer onerror="window.__dataErr=1"></script>
+<script defer>
+addEventListener('DOMContentLoaded',()=>setTimeout(init,0));
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const nf=(n,d=0)=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const M={
+ penduduk:{t:'Penduduk 2025',s:'Penduduk',u:'jiwa',d:0,log:1,add:1},
+ luas:{t:'Luas wilayah',s:'Luas',u:'km²',d:0,log:1,add:1},
+ kepadatan:{t:'Kepadatan',s:'Kepadatan',u:'jiwa/km²',d:0,log:1},
+ tumbuh:{t:'Pertumbuhan 2024 ke 2025',s:'Pertumbuhan',u:'%',d:2},
+ umk:{t:'UMK 2026',s:'UMK',u:'',d:0},
+ kec:{t:'Jumlah kecamatan',s:'Kecamatan',u:'kecamatan',d:0,add:1},
+ desa:{t:'Kelurahan dan desa',s:'Desa/kel.',u:'unit',d:0,add:1},
+ pkec:{t:'Penduduk per kecamatan',s:'Pddk/kec.',u:'jiwa',d:0,log:1}
+};
+const K=Object.keys(M),CC=['#0f766e','#ea580c','#1d4ed8','#be123c'],PAL=['#FEF0D9','#FDCC8A','#FC8D59','#D7301F','#7F0000'];
+const fv=(k,v)=>k==='umk'?'Rp'+nf(v):nf(v,M[k].d)+(M[k].u?' '+M[k].u:'');
+const tl=(k,v)=>k==='umk'||v>=1e6?nf(v/1e6,1)+' jt':v>=1e4?nf(v/1e3)+' rb':nf(v,M[k].d);
+const btn='min-h-11 rounded-md border border-slate-900 px-4 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-slate-100 active:translate-y-px aria-[pressed=true]:bg-slate-900 aria-[pressed=true]:text-white';
+let D,W,cur='penduduk',sel=null,paths={},cmp=[],sx='luas',sy='penduduk',sk='penduduk',sd=-1,ext={};
+const by=c=>W.find(w=>w.kode===c);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+function init(){
+ const st=$('#status');
+ if(!window.JABAR_DATA||window.__dataErr){st.textContent='Data peta gagal dimuat. Pastikan data.js berada satu folder dengan index.html lalu muat ulang.';return}
+ D=window.JABAR_DATA;W=D.wilayah;
+ if(!W.length){st.textContent='Tidak ada data wilayah.';return}
+ W.forEach(w=>{w.tumbuh=(w.penduduk/w.penduduk24-1)*100;w.pkec=w.penduduk/w.kec});
+ K.forEach(k=>{const v=W.map(w=>w[k]);ext[k]={mn:Math.min(...v),mx:Math.max(...v)}});
+ const sum=k=>W.reduce((a,w)=>a+w[k],0),tp=sum('penduduk'),tl2=sum('luas');
+ $('#k1').textContent=nf(tp);$('#k2').textContent=nf(tl2);$('#k3').textContent=nf(tp/tl2);$('#k4').textContent=nf((tp/sum('penduduk24')-1)*100,2)+' %';
+ const svg=$('#map');svg.setAttribute('viewBox','0 0 '+D.viewBox[0]+' '+D.viewBox[1]);
+ W.forEach(w=>{const p=el('path',{d:w.d,role:'button',tabindex:'0'},svg);
+  p.addEventListener('click',()=>pick(w));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(w)}});
+  p.addEventListener('mouseenter',()=>show(w));p.addEventListener('mouseleave',()=>show(sel));paths[w.kode]=p});
+ st.hidden=true;svg.hidden=false;
+ $('#chips').innerHTML=K.map(k=>'<button data-m="'+k+'" aria-pressed="'+(k===cur)+'" class="'+btn+'">'+M[k].t+'</button>').join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.m;document.querySelectorAll('#chips button').forEach(c=>c.setAttribute('aria-pressed',c===b));drawMap()}));
+ const opt=K.map(k=>'<option value="'+k+'">'+M[k].t+'</option>').join('');
+ $('#sx').innerHTML=opt;$('#sy').innerHTML=opt;$('#sx').value=sx;$('#sy').value=sy;
+ $('#sx').addEventListener('change',e=>{sx=e.target.value;scatter()});$('#sy').addEventListener('change',e=>{sy=e.target.value;scatter()});
+ $('#cmpAdd').addEventListener('change',e=>{if(e.target.value)toggleCmp(e.target.value)});
+ $('#dBtn').addEventListener('click',()=>sel&&toggleCmp(sel.kode));
+ $('#q').addEventListener('input',table);$('#jn').addEventListener('change',table);$('#csv').addEventListener('click',csv);
+ cmp=[W.find(w=>w.nama==='Kota Bandung').kode,W.find(w=>w.nama==='Kabupaten Bogor').kode];
+ const kot=W.filter(w=>w.jenis==='Kota'),sh=k=>kot.reduce((a,w)=>a+w[k],0)/sum(k)*100;
+ $('#ins').textContent='Sembilan kota menampung '+nf(sh('penduduk'),1)+'% penduduk, tetapi hanya mencakup '+nf(sh('luas'),1)+'% luas wilayah Jawa Barat.';
+ $('#donuts').innerHTML=['penduduk','luas','kec','desa'].map(k=>{const pk=sh(k);
+  return '<div class="rounded-lg border border-slate-200 p-4 text-center"><svg viewBox="0 0 42 42" role="img" aria-label="Porsi kota '+nf(pk,1)+' persen untuk '+M[k].t+'" class="mx-auto block w-full max-w-[160px]"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#ea580c" stroke-width="6"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#0f766e" stroke-width="6" stroke-dasharray="'+(100-pk)+' '+pk+'" stroke-dashoffset="25"/><text x="21" y="22" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0f172a">'+nf(pk,0)+'%</text><text x="21" y="27" text-anchor="middle" font-size="3.2" fill="#475569">kota</text></svg><b class="mt-2 block text-sm">'+M[k].t+'</b><span class="text-xs text-slate-600">Kabupaten '+nf(100-pk,1)+'% | Kota '+nf(pk,1)+'%</span></div>'}).join('');
+ drawMap();scatter();cmpDraw();thead();table();
+}
+function cls(){const s=[...W].sort((a,b)=>a[cur]-b[cur]),c={};s.forEach((w,i)=>c[w.kode]=Math.floor(i*5/s.length));return{c,s}}
+function drawMap(){
+ const {c,s}=cls(),m=M[cur];
+ W.forEach(w=>{const p=paths[w.kode];p.style.fill=PAL[c[w.kode]];p.setAttribute('aria-label',w.nama+', '+fv(cur,w[cur]))});
+ let lg='';for(let k=0;k<5;k++){const g=s.filter(w=>c[w.kode]===k);lg+='<span class="inline-flex items-center"><i class="mr-1.5 inline-block h-3.5 w-3.5 rounded-sm border border-slate-400" style="background:'+PAL[k]+'"></i>'+nf(g[0][cur],m.d)+' sampai '+nf(g[g.length-1][cur],m.d)+'</span>'}
+ $('#legend').innerHTML=lg;
+ $('#rt').textContent='Peringkat '+m.t.toLowerCase()+(m.u?' ('+m.u+')':'');
+ const desc=[...s].reverse(),mx=Math.max(desc[0][cur],0.0001),mn=Math.min(0,desc[desc.length-1][cur]);
+ $('#rl').innerHTML=desc.map((w,i)=>'<li><button data-k="'+w.kode+'" class="row grid min-h-11 w-full grid-cols-[28px_1fr_auto] items-center gap-x-2.5 gap-y-0.5 rounded-md px-2 py-1.5 text-left transition hover:-translate-y-0.5 hover:bg-slate-100 active:translate-y-px aria-[current=true]:bg-slate-200"><span class="text-sm text-slate-600">'+(i+1)+'</span><span>'+w.nama+'</span><span class="text-sm font-semibold">'+(cur==='umk'?'Rp'+nf(w[cur]):nf(w[cur],m.d))+'</span><span class="col-[2/4] h-1.5 overflow-hidden rounded-full bg-slate-200"><u class="block h-full rounded-full" style="width:'+Math.max(2,(w[cur]-mn)/(mx-mn)*100)+'%;background:'+PAL[c[w.kode]]+'"></u></span></button></li>').join('');
+ document.querySelectorAll('.row').forEach(r=>r.addEventListener('click',()=>pick(by(r.dataset.k))));
+ show(sel);mark();
+}
+function pick(w){sel=w;mark();show(w);scatter();table()}
+function mark(){Object.entries(paths).forEach(([k,p])=>{const on=sel&&sel.kode===k;p.classList.toggle('sel',!!on);if(on)p.parentNode.appendChild(p)});
+ document.querySelectorAll('.row').forEach(r=>{const on=sel&&sel.kode===r.dataset.k;on?r.setAttribute('aria-current','true'):r.removeAttribute('aria-current')})}
+function rank(w,k){return [...W].sort((a,b)=>b[k]-a[k]).findIndex(x=>x.kode===w.kode)+1}
+function show(w){
+ const b=$('#dBtn');
+ if(!w){$('#dn').textContent='Pilih wilayah';$('#dj').textContent='Klik peta, daftar, atau titik pada grafik.';$('#dd').innerHTML='';b.classList.add('hidden');return}
+ $('#dn').textContent=w.nama;$('#dj').textContent=w.jenis+' di Jawa Barat';
+ $('#dd').innerHTML=K.map(k=>'<dt class="text-slate-600">'+M[k].t+'</dt><dd class="text-right font-semibold">'+fv(k,w[k])+' <span class="font-normal text-slate-600">(#'+rank(w,k)+')</span></dd>').join('');
+ b.classList.remove('hidden');const on=cmp.includes(w.kode);b.textContent=on?'Keluarkan dari perbandingan':'Tambah ke perbandingan';b.disabled=!on&&cmp.length>=4;
+}
+function toggleCmp(c){cmp=cmp.includes(c)?cmp.filter(x=>x!==c):cmp.length<4?[...cmp,c]:cmp;cmpDraw();show(sel)}
+function cmpDraw(){
+ $('#cmpChips').innerHTML=cmp.map((c,i)=>'<button data-c="'+c+'" aria-label="Keluarkan '+by(c).nama+'" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-300 px-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-slate-100 active:translate-y-px"><i class="h-3 w-3 rounded-full" style="background:'+CC[i]+'"></i>'+by(c).nama+' <span aria-hidden="true">x</span></button>').join('');
+ document.querySelectorAll('#cmpChips button').forEach(b=>b.addEventListener('click',()=>toggleCmp(b.dataset.c)));
+ const a=$('#cmpAdd');a.innerHTML='<option value="">Pilih...</option>'+[...W].sort((x,y)=>x.nama.localeCompare(y.nama)).filter(w=>!cmp.includes(w.kode)).map(w=>'<option value="'+w.kode+'">'+w.nama+'</option>').join('');a.disabled=cmp.length>=4;
+ const none=cmp.length===0;$('#cmpEmpty').classList.toggle('hidden',!none);$('#cmpBody').classList.toggle('hidden',none);
+ if(none)return;
+ const items=cmp.map(by);
+ $('#cmpBars').innerHTML=K.map(k=>{const mx=Math.max(...items.map(w=>w[k]));return '<div class="rounded-lg border border-slate-200 p-3"><b class="text-sm">'+M[k].t+'</b>'+items.map((w,i)=>'<div class="mt-2 text-xs"><div class="flex justify-between gap-2"><span>'+w.nama+'</span><span class="font-semibold">'+fv(k,w[k])+'</span></div><div class="mt-0.5 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full" style="width:'+Math.max(2,w[k]/mx*100)+'%;background:'+CC[i]+'"></div></div></div>').join('')+'</div>'}).join('');
+ radar(items);
+}
+function radar(items){
+ const s=$('#radar');s.innerHTML='';s.setAttribute('viewBox','0 0 380 350');
+ const cx=190,cy=172,R=108,n=K.length,an=i=>-Math.PI/2+i*2*Math.PI/n,P=(i,r)=>[cx+r*Math.cos(an(i)),cy+r*Math.sin(an(i))];
+ [.25,.5,.75,1].forEach(f=>el('polygon',{points:K.map((_,i)=>P(i,R*f).join(',')).join(' '),fill:'none',stroke:'#e2e8f0'},s));
+ K.forEach((k,i)=>{const [x,y]=P(i,R);el('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#e2e8f0'},s);
+  const [lx,ly]=P(i,R+14),c=Math.cos(an(i)),t=el('text',{x:lx,y:ly+4,'font-size':11,fill:'#334155','text-anchor':c>.3?'start':c<-.3?'end':'middle'},s);t.textContent=M[k].s});
+ items.forEach((w,i)=>{const pts=K.map((k,j)=>P(j,R*(w[k]-ext[k].mn)/(ext[k].mx-ext[k].mn)));
+  el('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:CC[i],'fill-opacity':.14,stroke:CC[i],'stroke-width':2},s);
+  pts.forEach(p=>el('circle',{cx:p[0],cy:p[1],r:3.2,fill:CC[i]},s))});
+}
+function sc(vals,log,len){let mn=Math.min(...vals),mx=Math.max(...vals);if(log){mn=Math.log10(mn);mx=Math.log10(mx)}const p=(mx-mn)*.07||1;mn-=p;mx+=p;return{mn,mx,log,len,f:v=>((log?Math.log10(v):v)-mn)/(mx-mn)*len}}
+function ticks(a){const o=[];if(a.log){const lo=10**a.mn,hi=10**a.mx;for(let e=Math.floor(a.mn);e<=Math.ceil(a.mx);e++)[1,2,5].forEach(m=>{const v=m*10**e;if(v>=lo&&v<=hi)o.push(v)})}
+ else{const r=(a.mx-a.mn)/5,p=10**Math.floor(Math.log10(r)),st=[1,2,5,10].map(m=>m*p).find(x=>x>=r);for(let v=Math.ceil(a.mn/st)*st;v<=a.mx;v+=st)o.push(+v.toFixed(8))}return o}
+function scatter(){
+ const s=$('#sc'),Wd=640,H=420,L=70,Rr=16,T=16,B=52,pw=Wd-L-Rr,ph=H-T-B;s.innerHTML='';s.setAttribute('viewBox','0 0 '+Wd+' '+H);
+ const ax=sc(W.map(w=>w[sx]),!!M[sx].log,pw),ay=sc(W.map(w=>w[sy]),!!M[sy].log,ph);
+ ticks(ax).forEach(v=>{const x=L+ax.f(v);el('line',{x1:x,y1:T,x2:x,y2:T+ph,stroke:'#f1f5f9'},s);el('text',{x,y:T+ph+16,'text-anchor':'middle','font-size':11,fill:'#475569'},s).textContent=tl(sx,v)});
+ ticks(ay).forEach(v=>{const y=T+ph-ay.f(v);el('line',{x1:L,y1:y,x2:L+pw,y2:y,stroke:'#f1f5f9'},s);el('text',{x:L-8,y:y+4,'text-anchor':'end','font-size':11,fill:'#475569'},s).textContent=tl(sy,v)});
+ el('rect',{x:L,y:T,width:pw,height:ph,fill:'none',stroke:'#cbd5e1'},s);
+ el('text',{x:L+pw/2,y:H-8,'text-anchor':'middle','font-size':12,'font-weight':600,fill:'#0f172a'},s).textContent=M[sx].t+(M[sx].u&&sx!=='umk'?' ('+M[sx].u+')':'')+(ax.log?', skala log':'');
+ const yt=el('text',{transform:'translate(14,'+(T+ph/2)+') rotate(-90)','text-anchor':'middle','font-size':12,'font-weight':600,fill:'#0f172a'},s);yt.textContent=M[sy].t+(M[sy].u&&sy!=='umk'?' ('+M[sy].u+')':'')+(ay.log?', skala log':'');
+ [...W].sort((a,b)=>(sel&&a.kode===sel.kode)-(sel&&b.kode===sel.kode)).forEach(w=>{const on=sel&&sel.kode===w.kode,x=L+ax.f(w[sx]),y=T+ph-ay.f(w[sy]);
+  const c=el('circle',{cx:x,cy:y,r:on?9:6,fill:w.jenis==='Kota'?'#ea580c':'#0f766e','fill-opacity':.85,stroke:on?'#0f172a':'#fff','stroke-width':on?2.5:1.2,role:'button',tabindex:0,'aria-label':w.nama+': '+fv(sx,w[sx])+' dan '+fv(sy,w[sy]),style:'cursor:pointer'},s);
+  el('title',{},c).textContent=w.nama;c.addEventListener('click',()=>pick(w));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(w)}});
+  if(on){const t=el('text',{x:x>L+pw-120?x-12:x+12,y:y-10,'text-anchor':x>L+pw-120?'end':'start','font-size':12,'font-weight':700,fill:'#0f172a'},s);t.textContent=w.nama}});
+}
+function thead(){
+ $('#th').innerHTML='<tr><th scope="col" class="p-0 text-left"><button data-s="nama" class="min-h-11 w-full px-3 text-left font-semibold hover:bg-slate-100">Wilayah</button></th>'+K.map(k=>'<th scope="col" class="p-0 text-right"><button data-s="'+k+'" class="min-h-11 w-full px-3 text-right font-semibold hover:bg-slate-100">'+M[k].s+'</button></th>').join('')+'</tr>';
+ document.querySelectorAll('#th button').forEach(b=>b.addEventListener('click',()=>{sd=sk===b.dataset.s?-sd:(b.dataset.s==='nama'?1:-1);sk=b.dataset.s;table()}));
+}
+function rows(){const q=$('#q').value.trim().toLowerCase(),j=$('#jn').value;
+ return W.filter(w=>(!j||w.jenis===j)&&w.nama.toLowerCase().includes(q)).sort((a,b)=>sk==='nama'?a.nama.localeCompare(b.nama)*sd:(a[sk]-b[sk])*sd)}
+function table(){
+ const r=rows();$('#tbEmpty').classList.toggle('hidden',r.length>0);
+ document.querySelectorAll('#th th').forEach((h,i)=>{const key=i?K[i-1]:'nama';h.setAttribute('aria-sort',key===sk?(sd>0?'ascending':'descending'):'none')});
+ $('#tb').innerHTML=r.map(w=>'<tr class="border-t border-slate-200'+(sel&&sel.kode===w.kode?' bg-slate-100':'')+'"><th scope="row" class="p-0 text-left font-semibold"><button data-k="'+w.kode+'" class="min-h-11 w-full px-3 text-left hover:bg-slate-100">'+w.nama+'</button></th>'+K.map(k=>'<td class="px-3 py-2 text-right tabular-nums">'+(k==='umk'?nf(w[k]):nf(w[k],M[k].d))+'</td>').join('')+'</tr>').join('');
+ document.querySelectorAll('#tb button').forEach(b=>b.addEventListener('click',()=>pick(by(b.dataset.k))));
+}
+function csv(){
+ const h=['Wilayah','Jenis',...K.map(k=>M[k].t+(M[k].u&&k!=='umk'?' ('+M[k].u+')':k==='umk'?' (Rp)':''))];
+ const t=[h,...rows().map(w=>[w.nama,w.jenis,...K.map(k=>+w[k].toFixed(M[k].d+2))])].map(r=>r.map(c=>'"'+c+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='jawa-barat-27-wilayah.csv';a.click();URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
