@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Kependudukan Jawa Barat 2025</title>
+<meta name="description" content="Peta interaktif 27 kabupaten/kota Jawa Barat: jumlah penduduk, luas wilayah, dan kepadatan penduduk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗺️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#F4EFE6;--card:#FBF8F2;--ink:#1B2A28;--mute:#4F5F5B;--line:#D9D0BF;--accent:#0F5C54;
+--c0:#F6E7C8;--c1:#EBC38A;--c2:#D98F52;--c3:#B9582B;--c4:#7F2A12;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+a,button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;z-index:9}
+.skip:focus{left:8px}
+header{padding:48px 0 24px}
+h1{font:600 clamp(2rem,4.5vw,3.4rem)/1.08 Fraunces,Georgia,serif;margin:0 0 12px;max-width:18ch}
+header p{margin:0;max-width:60ch;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 24px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.kpi b{display:block;font:600 clamp(1.5rem,3vw,2.2rem)/1.1 Fraunces,Georgia,serif}
+.kpi span{color:var(--mute);font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;font:600 .95rem "Instrument Sans",system-ui,sans-serif;transition:transform .15s,background .15s}
+.chip:hover{background:#E8E0CF;transform:translateY(-2px)}
+.chip:active{transform:translateY(1px)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+#map{display:block;width:100%;height:auto}
+#map path{stroke:var(--card);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:filter .15s}
+#map path:hover{filter:brightness(.92)}
+#map path.sel{stroke:var(--ink);stroke-width:3}
+#map path:focus-visible{outline:none;stroke:var(--accent);stroke-width:3.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.85rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
+.side{display:grid;gap:16px}
+.detail h2,.rank h2{font:600 1.35rem/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
+.detail small{color:var(--mute)}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:14px 0 0}
+dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right}
+.rank ol{list-style:none;margin:10px 0 0;padding:0;max-height:440px;overflow:auto}
+.row{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;align-items:center;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;font:inherit;transition:background .15s,transform .15s}
+.row:hover{background:#EFE8D8;transform:translateY(-2px)}
+.row:active{transform:translateY(1px)}
+.row[aria-current=true]{background:#E8E0CF}
+.row .n{color:var(--mute);font-size:.85rem}
+.row .v{font-size:.9rem;font-weight:600}
+.row .b{grid-column:2/4;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.row .b u{display:block;height:100%;border-radius:3px}
+.state{padding:40px 12px;text-align:center;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:.88rem}
+footer a{color:var(--accent)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.wrap{padding:0 16px}.chip{flex:1 1 30%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#peta">Lompat ke peta</a>
+<header><div class="wrap">
+<h1>Penduduk dan wilayah Jawa Barat</h1>
+<p>Jumlah penduduk 2025, luas wilayah, dan kepadatan di 18 kabupaten dan 9 kota. Pilih ukuran, lalu klik wilayah di peta atau di daftar.</p>
+</div></header>
+<main><div class="wrap">
+<section class="kpis" aria-label="Ringkasan provinsi">
+<div class="kpi"><b id="k1">-</b><span>Penduduk Jawa Barat (jiwa)</span></div>
+<div class="kpi"><b id="k2">-</b><span>Luas gabungan 27 wilayah (km²)</span></div>
+<div class="kpi"><b id="k3">-</b><span>Kepadatan rata-rata (jiwa/km²)</span></div>
+</section>
+<div class="bar" role="group" aria-label="Ukuran yang ditampilkan">
+<button class="chip" data-m="penduduk" aria-pressed="true">Penduduk</button>
+<button class="chip" data-m="luas" aria-pressed="false">Luas wilayah</button>
+<button class="chip" data-m="kepadatan" aria-pressed="false">Kepadatan</button>
+</div>
+<div class="grid">
+<section class="panel" id="peta" aria-label="Peta kabupaten dan kota">
+<div id="status" class="state" role="status">Memuat peta...</div>
+<svg id="map" role="group" aria-label="Peta 27 kabupaten dan kota Jawa Barat" hidden></svg>
+<div class="legend" id="legend"></div>
+</section>
+<div class="side">
+<section class="panel detail" aria-live="polite"><h2 id="dn">Pilih wilayah</h2><small id="dj">Klik peta atau daftar.</small><dl id="dd"></dl></section>
+<section class="panel rank"><h2 id="rt">Peringkat</h2><ol id="rl"></ol></section>
+</div>
+</div>
+</div></main>
+<footer><div class="wrap">Batas wilayah: <a href="https://github.com/Alf-Anas/batas-administrasi-indonesia">Alf-Anas/batas-administrasi-indonesia</a>. Penduduk: proyeksi BPS 2025. Luas wilayah: BPS. Kepadatan dihitung dari penduduk dibagi luas.</div></footer>
+<script src="data.js" defer onerror="window.__dataErr=1"></script>
+<script defer>
+addEventListener('DOMContentLoaded',()=>setTimeout(init,0));
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const f=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(n);
+const M={penduduk:{t:'Penduduk',u:'jiwa'},luas:{t:'Luas wilayah',u:'km²'},kepadatan:{t:'Kepadatan',u:'jiwa/km²'}};
+const COL=['--c0','--c1','--c2','--c3','--c4'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+let D,cur='penduduk',sel=null,paths={};
+function init(){
+ const st=$('#status');
+ if(!window.JABAR_DATA||window.__dataErr){st.textContent='Data peta gagal dimuat. Pastikan data.js berada satu folder dengan index.html lalu muat ulang.';return}
+ D=window.JABAR_DATA;const W=D.wilayah;
+ if(!W.length){st.textContent='Tidak ada data wilayah.';return}
+ const tp=W.reduce((a,w)=>a+w.penduduk,0),tl=W.reduce((a,w)=>a+w.luas,0);
+ $('#k1').textContent=f(tp);$('#k2').textContent=f(tl);$('#k3').textContent=f(tp/tl);
+ const svg=$('#map');svg.setAttribute('viewBox','0 0 '+D.viewBox[0]+' '+D.viewBox[1]);
+ W.forEach(w=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',w.d);p.setAttribute('role','button');p.setAttribute('tabindex','0');
+  p.addEventListener('click',()=>pick(w));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(w)}});
+  p.addEventListener('mouseenter',()=>show(w));p.addEventListener('mouseleave',()=>show(sel||null));
+  svg.appendChild(p);paths[w.kode]=p});
+ st.hidden=true;svg.hidden=false;
+ document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.m;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()}));
+ draw();
+}
+function cls(){const W=D.wilayah,s=[...W].sort((a,b)=>a[cur]-b[cur]),c={};s.forEach((w,i)=>c[w.kode]=Math.floor(i*5/s.length));return{c,s}}
+function draw(){
+ const W=D.wilayah,{c,s}=cls(),m=M[cur];
+ W.forEach(w=>{const p=paths[w.kode];p.style.fill=COL[c[w.kode]];p.setAttribute('aria-label',w.nama+', '+f(w[cur])+' '+m.u)});
+ const lg=[];for(let k=0;k<5;k++){const g=s.filter(w=>c[w.kode]===k);lg.push('<span><i style="background:'+COL[k]+'"></i>'+f(g[0][cur])+' sampai '+f(g[g.length-1][cur])+'</span>')}
+ $('#legend').innerHTML=lg.join('');
+ $('#rt').textContent='Peringkat '+m.t.toLowerCase()+' ('+m.u+')';
+ const desc=[...s].reverse(),mx=desc[0][cur];
+ $('#rl').innerHTML=desc.map((w,i)=>'<li><button class="row" data-k="'+w.kode+'"><span class="n">'+(i+1)+'</span><span>'+w.nama+'</span><span class="v">'+f(w[cur])+'</span><span class="b"><u style="width:'+Math.max(2,w[cur]/mx*100)+'%;background:'+COL[c[w.kode]]+'"></u></span></button></li>').join('');
+ document.querySelectorAll('.row').forEach(r=>r.addEventListener('click',()=>pick(W.find(w=>w.kode===r.dataset.k))));
+ show(sel);mark();
+}
+function pick(w){sel=w;mark();show(w)}
+function mark(){Object.entries(paths).forEach(([k,p])=>{const on=sel&&sel.kode===k;p.classList.toggle('sel',!!on);if(on)p.parentNode.appendChild(p)});
+ document.querySelectorAll('.row').forEach(r=>{const on=sel&&sel.kode===r.dataset.k;on?r.setAttribute('aria-current','true'):r.removeAttribute('aria-current')})}
+function show(w){
+ if(!w){$('#dn').textContent='Pilih wilayah';$('#dj').textContent='Klik peta atau daftar.';$('#dd').innerHTML='';return}
+ const r=k=>[...D.wilayah].sort((a,b)=>b[k]-a[k]).findIndex(x=>x.kode===w.kode)+1;
+ $('#dn').textContent=w.nama;$('#dj').textContent=w.jenis+' di Jawa Barat';
+ $('#dd').innerHTML='<dt>Penduduk 2025</dt><dd>'+f(w.penduduk)+' jiwa</dd><dt>Luas wilayah</dt><dd>'+f(w.luas)+' km²</dd><dt>Kepadatan</dt><dd>'+f(w.kepadatan)+' jiwa/km²</dd><dt>Peringkat penduduk</dt><dd>'+r('penduduk')+' dari 27</dd><dt>Peringkat luas</dt><dd>'+r('luas')+' dari 27</dd><dt>Peringkat kepadatan</dt><dd>'+r('kepadatan')+' dari 27</dd>';
+}
+</script>
+</body>
+</html>
